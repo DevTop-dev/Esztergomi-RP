@@ -15,7 +15,7 @@ const rise = (delay: number) => ({ initial: { opacity: 0, y: 30 }, animate: { op
 const stops = [
   { title: "Járőrszolgálat", text: "Kék fény a nedves aszfalton: a város sosem alszik teljesen." },
   { title: "Riasztás", text: "Amikor jön a hívás, minden perc számít." },
-  { title: "Le a Duna-partra", text: "A híd és a folyó adja a város arcát." },
+  { title: "Át a Dunán", text: "A konvoj a zöld ívek alatt halad a bazilika felé." },
   { title: "Ez a te városod", text: "Válassz szerepet, és írd tovább a történetét.", href: "/jelentkezes", cta: "Jelentkezés indítása" },
 ];
 
@@ -40,18 +40,18 @@ export default function Hero({ invite, members, online }: { invite: string | nul
     return () => { mm.revert(); progress.current = 0; };
   }, []);
   return (
-    <section ref={root} className="relative h-[460svh] motion-reduce:h-[max(100svh,40rem)]">
+    <section ref={root} className="relative h-[520svh] motion-reduce:h-[max(100svh,40rem)]">
       <div className="sticky top-0 h-[max(100svh,36rem)] overflow-hidden motion-reduce:relative">
         <HeroScene progress={progress} />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgb(5_6_7/.85),rgb(5_6_7/.3)_22%,transparent_34%,transparent_72%,rgb(5_6_7/.85)_90%,#050607)]" />
         <div className="hero-intro pointer-events-none absolute inset-0 flex flex-col justify-between">
-          <div className="wrap pt-28 text-center">
+          <div className="wrap pt-24 text-center sm:pt-28">
             <motion.h1 {...rise(1.8)} className="text-[clamp(2.3rem,9vw,4rem)] leading-[.95] font-black [font-stretch:125%] drop-shadow-[0_8px_30px_rgb(0_0_0/.9)] lg:text-[clamp(3rem,4.7vw,5.4rem)]">
               <span className="block lg:inline">ESZTERGOMI</span> <span className="block lg:inline">ROLEPLAY</span>
             </motion.h1>
             <motion.p {...rise(1.95)} className="mt-4 text-lg text-bone/85 sm:text-xl">{site.slogan}</motion.p>
           </div>
-          <motion.div {...rise(2.1)} className="pointer-events-auto wrap pb-8 text-center sm:pb-10">
+          <motion.div {...rise(2.1)} className="pointer-events-auto wrap pb-24 text-center lg:pb-10">
             <div className="flex flex-col justify-center gap-3 sm:flex-row">
               <JoinButton invite={invite} label="CSATLAKOZÁS A DISCORDHOZ" />
               <Link href="/rolunk" className="btn btn-ghost">ISMERD MEG A KÖZÖSSÉGET</Link>
@@ -65,7 +65,7 @@ export default function Hero({ invite, members, online }: { invite: string | nul
           </motion.div>
         </div>
         {stops.map((s) => (
-          <div key={s.title} className="hero-stop invisible absolute inset-x-0 bottom-10 opacity-0 motion-reduce:hidden">
+          <div key={s.title} className="hero-stop invisible absolute inset-x-0 bottom-24 opacity-0 lg:bottom-10 motion-reduce:hidden">
             <div className="wrap">
               <div className="glass max-w-md rounded-2xl !bg-void/80 p-7">
                 <h2 className="text-3xl font-extrabold">{s.title}</h2>

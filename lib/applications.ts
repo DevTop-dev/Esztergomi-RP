@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { factions } from "@/content/factions";
 
 export type Field = {
   name: string; label: string; hint?: string;
@@ -9,10 +8,9 @@ export type Field = {
 
 export type ApplicationType = { id: string; title: string; text: string; fields: Field[] };
 
-const recruiting = factions.filter((f) => f.recruiting !== false).map((f) => f.name);
-
 /** A jelentkezési lehetőségek és kérdéseik. Itt szabadon módosíthatók. */
-export const applicationTypes: ApplicationType[] = [
+export function getApplicationTypes(recruiting: string[] = []): ApplicationType[] {
+  return [
   {
     id: "frakcio", title: "Frakció", text: "Csatlakozz egy frakcióhoz, és vállalj szerepet a városban.",
     fields: [
@@ -40,6 +38,7 @@ export const applicationTypes: ApplicationType[] = [
     ],
   },
 ];
+}
 
 export const ageGroups = ["13–15 év", "16–17 év", "18 év vagy idősebb"];
 

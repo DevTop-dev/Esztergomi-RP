@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/saira/wdth.css";
 @import "@fontsource-variable/manrope";
 
 @theme {
@@ -10,14 +10,14 @@
   --color-bone: #eef0f2;
   --color-patrol: #3d7bff;
   --color-siren: #ff3b4a;
-  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Saira Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html { background: var(--color-void); color-scheme: dark; }
   body { color: var(--color-bone); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-  h1, h2, h3 { font-family: var(--font-display); font-stretch: 122%; letter-spacing: -0.015em; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-stretch: 112%; letter-spacing: -0.01em; text-wrap: balance; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--color-patrol); outline-offset: 3px; }
   ::selection { background: var(--color-bone); color: var(--color-void); }
@@ -88,3 +88,5 @@
   *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .intro { display: none; }
 }
+
+.prose-lines { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.75; }

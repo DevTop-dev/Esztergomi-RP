@@ -8,13 +8,15 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { applicationTypes, baseFields, validate, type Field } from "@/lib/applications";
+import { baseFields, getApplicationTypes, validate, type Field } from "@/lib/applications";
 
 const icons: Record<string, typeof Users> = { frakcio: Users, staff: Shield, kerdes: MessageSquare };
 const steps = ["Lehetőség", "Rólad", "Kérdések", "Ellenőrzés"];
 const KEY = "erp-jelentkezes";
 
-export default function ApplyForm() {
+export default function ApplyForm({ recruiting }: { recruiting: string[] }) {
+  const applicationTypes = getApplicationTypes(recruiting);
+  const [saved, setSaved] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const [type, setType] = useState("");
   const [values, setValues] = useState<Record<string, string>>({});
@@ -30,17 +32,28 @@ export default function ApplyForm() {
   const all = [...baseFields, ...(current?.fields ?? [])];
 
   useEffect(() => {
-    try {
-      const d = JSON.parse(sessionStorage.getItem(KEY) ?? "null");
-      if (d) { setValues(d.values ?? {}); setType(d.type ?? ""); }
-    } catch {}
-    const q = new URLSearchParams(location.search).get("tipus");
-    if (applicationTypes.some((t) => t.id === q)) setType(q!);
+    let draft: { type?: string; values?: Record<string, string> } | null = null;
+    try { draft = JSON.parse(localStorage.getItem(KEY) ?? "null"); } catch {}
+    const params = new URLSearchParams(location.search);
+    const q = params.get("tipus"), faction = params.get("frakcio");
+    const v = { ...draft?.values };
+    if (faction && recruiting.includes(faction)) v.faction = faction;
+    setValues(v);
+    setType(applicationTypes.some((t) => t.id === q) ? q! : draft?.type ?? "");
     setReady(true);
   }, []);
+  // Automatikus mentés a böngészőbe: bezárás után is folytatható.
   useEffect(() => {
-    if (ready) try { sessionStorage.setItem(KEY, JSON.stringify({ type, values })); } catch {}
+    if (!ready || (!type && !Object.values(values).some(Boolean))) return;
+    const t = setTimeout(() => {
+      try { localStorage.setItem(KEY, JSON.stringify({ type, values })); setSaved(new Date().toLocaleTimeString("hu-HU", { hour: "2-digit", minute: "2-digit" })); } catch {}
+    }, 400);
+    return () => clearTimeout(t);
   }, [type, values, ready]);
+  const clear = () => {
+    try { localStorage.removeItem(KEY); } catch {}
+    setValues({}); setType(""); setErrors({}); setSaved(null); setConsent(false); go(0);
+  };
 
   const go = (n: number) => { moved.current = true; setState({}); setStep(n); };
   function next() {
@@ -58,7 +71,7 @@ export default function ApplyForm() {
       const r = await fetch("/api/applications", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type, values, consent, website }) });
       const j = await r.json();
       if (r.ok) {
-        try { sessionStorage.removeItem(KEY); } catch {}
+        try { localStorage.removeItem(KEY); } catch {}
         setReady(false);
         return setState({ code: j.code });
       }
@@ -100,7 +113,7 @@ export default function ApplyForm() {
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} role="status" className="glass mx-auto max-w-xl rounded-3xl p-10 text-center">
         <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, type: "spring" }} className="mx-auto grid size-20 place-items-center rounded-full bg-bone text-void"><Check size={36} /></motion.span>
         <h2 className="mt-6 text-3xl font-bold">Jelentkezés elküldve</h2>
-        <p className="mt-3 text-mist">A vezetőség megkapta. Jegyezd fel az azonosítót, ezzel tudsz rákérdezni a Discordon.</p>
+        <p className="mt-3 text-mist">A vezetőség megkapta. Jegyezd fel az azonosítót: lentebb ezzel nézheted meg, hol tart az elbírálás.</p>
         <button onClick={() => navigator.clipboard.writeText(state.code!).then(() => setCopied(true)).catch(() => {})} className="btn btn-ghost mt-6 !text-lg tabular-nums">{state.code} <Copy size={18} aria-hidden /></button>
         <p aria-live="polite" className="mt-2 h-5 text-sm text-mist">{copied ? "Kimásolva" : ""}</p>
         <Link href="/" className="btn btn-solid mt-4">Vissza a főoldalra</Link>
@@ -117,9 +130,13 @@ export default function ApplyForm() {
           </li>
         ))}
       </ol>
+      <div className="mt-4 flex min-h-5 justify-between gap-3 text-xs text-mist">
+        <span aria-live="polite">{saved ? `Piszkozat mentve ezen az eszközön, ${saved}` : ""}</span>
+        {saved && <button type="button" onClick={clear} className="cursor-pointer underline">Piszkozat törlése</button>}
+      </div>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={step} ref={panel} tabIndex={-1} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.25 }}
-          onAnimationComplete={() => moved.current && panel.current?.focus({ preventScroll: true })} className="mt-8 outline-none">
+          onAnimationComplete={() => moved.current && panel.current?.focus({ preventScroll: true })} className="mt-4 outline-none">
           {step === 0 && (
             <fieldset>
               <legend className="mb-5 font-display text-2xl font-bold">Mire jelentkezel?</legend>

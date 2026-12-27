@@ -2,44 +2,49 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiDiscord } from "react-icons/si";
-import { Mark } from "@/components/site/Art";
-import { PageHead } from "@/components/site/Page";
-import { staff } from "@/content/staff";
+import { initials } from "@/components/site/Cards";
+import { Empty, PageHead } from "@/components/site/Page";
+import { getStaff } from "@/lib/content";
+import { staffSections, type Entry } from "@/lib/schema";
 
-export const metadata: Metadata = { title: "Staff Team", description: "Az Esztergomi RP vezetősége és staff csapata.", alternates: { canonical: "/staff" } };
+export const metadata: Metadata = { title: "Staff Team", description: "Az Esztergomi RP vezetősége, moderátorai és segítői.", alternates: { canonical: "/staff" } };
+export const revalidate = 60;
 
-export default function Page() {
-  const groups = [...new Set(staff.map((s) => s.group))];
+function Person({ s, lead }: { s: Entry; lead: boolean }) {
+  return (
+    <li className={`group spot relative overflow-hidden rounded-3xl border bg-graphite p-6 text-center transition-transform duration-500 hover:-translate-y-1.5 ${lead ? "border-white/25 pt-10" : "border-white/10"}`}>
+      {lead && <div className="lightbar absolute inset-x-0 top-0 !h-0.5" />}
+      <div className={`mx-auto rounded-full p-1 ${lead ? "size-40 bg-[conic-gradient(var(--color-patrol),#fff,var(--color-siren),var(--color-patrol))]" : "size-28 bg-white/15"}`}>
+        {s.avatar ? <img src={s.avatar} alt={s.name} loading="lazy" className="size-full rounded-full object-cover transition duration-700 group-hover:scale-105" />
+          : <span className="grid size-full place-items-center rounded-full bg-slate font-display text-3xl font-black text-white/70">{initials(s.name)}</span>}
+      </div>
+      <h3 className={`mt-5 font-bold break-words ${lead ? "text-2xl" : "text-xl"}`}>{s.name}</h3>
+      <p className="mt-2 inline-block rounded-md border border-white/20 px-3 py-1 text-sm font-bold">{s.rank}</p>
+      {s.bio && <p className="prose-lines mt-4 text-sm text-mist">{s.bio}</p>}
+      {s.discord && <p className="mt-4 flex items-center justify-center gap-2 text-sm text-mist"><SiDiscord aria-hidden /> {s.discord}</p>}
+    </li>
+  );
+}
+
+export default async function Page() {
+  const staff = await getStaff();
   return (
     <>
-      <PageHead title="Staff Team" lead="Ők felelnek azért, hogy a város működjön, és a játék mindenkinek élvezhető maradjon." />
+      <PageHead title="Staff Team" vehicle="police" lead="Ők felelnek azért, hogy a város működjön, és a játék mindenkinek élvezhető maradjon." />
       <div className="wrap pt-20">
-        {groups.map((g) => (
-          <section key={g} className="mb-16">
-            <h2 className="mb-6 text-3xl font-bold">{g}</h2>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {staff.filter((s) => s.group === g).map((s) => (
-                <li key={s.name} className="group spot glass relative rounded-2xl p-6 transition-transform duration-500 hover:-translate-y-1">
-                  <div className="arch relative h-40 w-32 overflow-hidden border border-white/20 bg-slate">
-                    {s.avatar ? <img src={s.avatar} alt={s.name} loading="lazy" className="size-full object-cover grayscale-[.4] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
-                      : <span className="grid size-full place-items-center font-display text-4xl font-black text-white/60">{s.name.slice(0, 2).toUpperCase()}</span>}
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold">{s.name}</h3>
-                  <p className="text-sm font-bold text-bone/70">{s.rank}</p>
-                  {s.bio && <p className="mt-3 text-sm leading-relaxed text-mist">{s.bio}</p>}
-                  {s.discord && <p className="mt-4 flex items-center gap-2 text-sm text-mist"><SiDiscord aria-hidden /> {s.discord}</p>}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-        {!staff.length && (
-          <div className="grid justify-items-center text-center">
-            <div className="arch glass grid h-64 w-48 place-items-center"><Mark className="size-20 text-white/30" /></div>
-            <h2 className="mt-8 text-2xl font-bold">A csapat bemutatkozása hamarosan érkezik</h2>
-            <p className="mt-2 max-w-md text-mist">Szívesen csatlakoznál hozzájuk?</p>
-          </div>
-        )}
+        {staffSections.map((section) => {
+          const people = staff.filter((s) => s.section === section);
+          const lead = section === "Vezetőség";
+          return people.length > 0 && (
+            <section key={section} className="mb-20">
+              <h2 className="h2 mb-8 text-center">{section}</h2>
+              <ul className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-.625rem)] lg:*:w-[calc(25%-.94rem)]">
+                {people.map((s) => <Person key={s.id} s={s} lead={lead} />)}
+              </ul>
+            </section>
+          );
+        })}
+        {!staff.length && <Empty title="A csapatot a Discordon éred el" text="A staff tagok adatlapja még nem került fel az oldalra. Ha segítség kell, a Discordon a staff rangot viselő tagokat keresd." />}
         <div className="mt-10 flex justify-center"><Link href="/jelentkezes?tipus=staff" className="btn btn-ghost">Jelentkezés a staff csapatba</Link></div>
       </div>
     </>

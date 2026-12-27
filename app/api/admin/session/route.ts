@@ -1,12 +1,12 @@
 import { cookies } from "next/headers";
-import { allow } from "@/lib/db";
 import { adminReady, clientKey, COOKIE, newSession, passwordMatches, sameOrigin } from "@/lib/security";
+import { store } from "@/lib/store";
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return Response.json({ error: "Tiltott kérés." }, { status: 403 });
   if (!adminReady()) return Response.json({ error: "Az admin felület nincs beállítva." }, { status: 503 });
   try {
-    if (!(await allow(`login:${clientKey(req)}`, 8, 900)))
+    if (!(await store().allow(`login:${clientKey(req)}`, 8, 900)))
       return Response.json({ error: "Túl sok próbálkozás. Várj 15 percet." }, { status: 429 });
   } catch (e) {
     console.error(e);

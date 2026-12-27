@@ -15,8 +15,8 @@ export const viewport: Viewport = { themeColor: "#050607" };
 // A meghívó futásidőben is módosítható újraépítés nélkül.
 export const revalidate = 60;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const invite = inviteUrl();
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const invite = await inviteUrl();
   return (
     <html lang="hu">
       <body>

@@ -6,6 +6,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://cdn.discordapp.com",
+  "media-src 'self'",
   "font-src 'self'",
   `connect-src 'self'${dev ? " ws:" : ""}`,
   "worker-src 'self' blob:",

@@ -9,10 +9,17 @@ export const site = {
 
 export const nav = [
   { href: "/", label: "Főoldal" },
-  { href: "/rolunk", label: "Rólunk" },
   { href: "/frakciok", label: "Frakciók" },
+  { href: "/hirek", label: "Hírek" },
+  { href: "/esemenyek", label: "Események" },
   { href: "/szabalyzat", label: "Szabályzat" },
-  { href: "/staff", label: "Staff Team" },
+  { href: "/staff", label: "Staff" },
   { href: "/jelentkezes", label: "Jelentkezés" },
+];
+export const moreNav = [
+  { href: "/rolunk", label: "Rólunk" },
+  { href: "/partnerek", label: "Partnerek" },
+  { href: "/statisztikak", label: "Statisztikák" },
   { href: "/kapcsolat", label: "Kapcsolat" },
 ];
+export const allNav = [...nav, ...moreNav];

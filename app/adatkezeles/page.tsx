@@ -6,7 +6,8 @@ export const metadata: Metadata = { title: "Adatkezelés", alternates: { canonic
 const parts = [
   ["Mit kérünk", "A Discord- és Roblox-felhasználónevedet, a korosztályodat és az űrlapon adott válaszaidat. Valódi nevet, címet, telefonszámot vagy jelszót nem kérünk, és ne is írj be ilyet."],
   ["Mire használjuk", "Kizárólag a jelentkezések és megkeresések elbírálására. Nem adjuk el, és hirdetésre nem használjuk."],
-  ["Hol tároljuk, ki látja", "A weboldal adatbázisában és a staff zárt Discord-csatornájában. A vezetőség erre jogosult tagjai látják. A túlterhelés elleni védelemhez az IP-címedből képzett, vissza nem fejthető azonosítót tárolunk. Az egy napnál régebbi bejegyzéseket a következő beküldéskor vagy belépéskor töröljük."],
+  ["Hol tároljuk, ki látja", "A weboldal Google Firebase (Cloud Firestore) adatbázisában és a staff zárt Discord-csatornájában. A vezetőség erre jogosult tagjai látják. A túlterhelés elleni védelemhez az IP-címedből képzett, vissza nem fejthető azonosítót tárolunk. Ehhez a legutóbbi próbálkozások időpontját jegyezzük fel, más célra nem használjuk."],
+  ["Piszkozat a saját eszközödön", "Az űrlap kitöltés közben a böngésződ tárhelyére menti a válaszaidat, hogy ne vesszenek el. Ez nem jut el hozzánk a beküldésig, és a Piszkozat törlése gombbal bármikor eltávolíthatod."],
   ["Törlés kérése", "A Discord-szerveren jelezd a vezetőségnek, hogy töröljék a jelentkezésedet. Add meg az azonosítót, amit a beküldéskor kaptál."],
   ["13 éven aluliak", "A Discord használata legalább 13 éves kortól engedélyezett, ezért ennél fiatalabbtól nem fogadunk jelentkezést."],
 ];

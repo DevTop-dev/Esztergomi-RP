@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
 import Rules from "@/components/site/Rules";
-import { JoinButton, PageHead } from "@/components/site/Page";
-import { rules, rulesUpdated } from "@/content/rules";
+import { Empty, JoinButton, PageHead } from "@/components/site/Page";
+import { getRules } from "@/lib/content";
 import { inviteUrl } from "@/lib/discord";
 
-export const metadata: Metadata = { title: "Szabályzat", description: "Az Esztergomi RP közösség szabályzata.", alternates: { canonical: "/szabalyzat" } };
+export const metadata: Metadata = { title: "Szabályzat", description: "Az Esztergomi RP közösség szabályzata, kategóriák szerint, kereséssel.", alternates: { canonical: "/szabalyzat" } };
 export const revalidate = 60;
 
-export default function Page() {
+export default async function Page() {
+  const rules = await getRules();
   return (
     <>
-      <PageHead title="Szabályzat" lead={rulesUpdated ? `Utoljára frissítve: ${rulesUpdated}` : "A játék addig jó, amíg mindenki ugyanazok szerint játszik."} />
-      <section className="wrap pt-20">
+      <PageHead title="Szabályzat" lead="A játék addig jó, amíg mindenki ugyanazok szerint játszik." />
+      <section className="wrap pt-16">
         {rules.length ? <Rules sections={rules} /> : (
-          <div className="glass mx-auto max-w-2xl rounded-2xl p-10 text-center">
-            <h2 className="text-2xl font-bold">A szabályzat feltöltés alatt áll</h2>
-            <p className="mx-auto mt-3 max-w-md text-mist">Az érvényes, hivatalos szabályokat addig a Discord-szerveren olvashatod.</p>
-            <div className="mt-7"><JoinButton invite={inviteUrl()} label="Szabályzat a Discordon" /></div>
-          </div>
+          <Empty title="Az érvényes szabályokat a Discordon olvasd" text="Az oldalra még nem került fel a szabályzat. A hivatalos változat a szerver szabályzat csatornájában van.">
+            <JoinButton invite={await inviteUrl()} label="Szabályzat a Discordon" />
+          </Empty>
         )}
       </section>
     </>
