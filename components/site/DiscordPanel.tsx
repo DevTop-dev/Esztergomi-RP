@@ -29,7 +29,7 @@ export default function DiscordPanel({ initial }: { initial: DiscordInfo }) {
             <h2 id="discord-cim" className="h2 mt-8">A város kapuja a Discord</h2>
             <p className="lead mt-4">{d.description ?? "Bejelentések, frakciók, egyeztetés és segítség egy helyen. Itt indul minden szolgálat."}</p>
             <div className="mt-8"><JoinButton invite={d.inviteUrl} /></div>
-            {!d.inviteUrl && <p className="mt-3 text-sm text-mist">A meghívó hamarosan elérhető.</p>}
+            {!d.inviteUrl && <p className="mt-3 text-sm text-mist">A meghívó linkjét kérd a közösség egyik tagjától.</p>}
           </div>
           {d.members != null || d.online != null ? (
             <div aria-live="polite">
