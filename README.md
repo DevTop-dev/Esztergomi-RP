@@ -22,7 +22,7 @@ Fejlesztés közben adatbázis nélkül is működik: a jelentkezések a `.data/
 
 | Változó | Mire való | Kötelező |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | A végleges cím (SEO, megosztási kép). Módosítás után újra kell buildelni. | igen |
+| `NEXT_PUBLIC_SITE_URL` | Saját domain esetén a végleges cím (SEO, megosztási kép). Vercelen enélkül a projekt címét használja. | nem |
 | `SUPABASE_URL` | A Supabase-projekt címe. | igen |
 | `SUPABASE_SERVICE_ROLE_KEY` | Titkos szerverkulcs (service_role vagy `sb_secret_…`). Nélküle élesben nem fogad beküldést. | igen |
 | `ADMIN_PASSWORD` | Az `/admin` jelszava, legalább 12 karakter. | igen |

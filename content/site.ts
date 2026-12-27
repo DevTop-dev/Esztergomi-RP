@@ -3,7 +3,8 @@ export const site = {
   title: "Esztergomi Roleplay",
   slogan: "Éld át a valódi szerepjáték élményét!",
   description: "Az Esztergomi RP magyar Roblox Emergency Hamburg roleplay közösség. Csatlakozz a Discord-szerverhez, és jelentkezz online.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL
+    || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
 };
 
 export const nav = [
